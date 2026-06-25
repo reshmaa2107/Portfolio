@@ -1,0 +1,12 @@
+body {
+  background: #0d1347;
+}
+
+#hero,
+#about,
+#projects,
+#contact {
+  background: transparent !important;
+  position: relative;
+  z-index: 1;
+}

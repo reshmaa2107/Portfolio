@@ -1,0 +1,235 @@
+.bgContainer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #0d1347;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.particleCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* ── Grid/Mesh Overlay ── */
+.gridOverlay {
+  position: fixed;
+  inset: 0;
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+  background-size: 100px 100px;
+  background-position: center center;
+  z-index: 3;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+/* ── Shapes Container ── */
+.shapesContainer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  overflow: hidden;
+}
+
+/* Base shape styling */
+.shape {
+  position: absolute;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* ── SECTION 1: HERO LEVEL SHAPES (0px to 100vh) ── */
+/* Elegant, vibrant origami shapes framing the portrait with rich, smooth gradients */
+.heroShape {
+  top: 0;
+  right: 0;
+  width: 64%;
+  height: 100vh;
+  transform: translateY(-110%);
+  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+  filter: drop-shadow(-12px 16px 32px rgba(6, 9, 35, 0.55));
+}
+
+.heroShape1 {
+  background: linear-gradient(135deg, #f8ebd3 0%, #e8d5b0 100%);
+  clip-path: polygon(24% 0%, 100% 0%, 100% 100%, 62% 100%);
+  transition-delay: 0.10s;
+  --parallax-factor: 0.12;
+}
+.heroShape2 {
+  background: linear-gradient(135deg, #e5994b 0%, #c97b2a 100%);
+  clip-path: polygon(0% 0%, 25% 0%, 100% 100%, 50% 75%);
+  transition-delay: 0.20s;
+  --parallax-factor: -0.07;
+}
+.heroShape3 {
+  background: linear-gradient(135deg, #27a4a8 0%, #1a8a8e 100%);
+  clip-path: polygon(89% 0%, 100% 0%, 100% 82%, 54% 52%);
+  transition-delay: 0.36s;
+  --parallax-factor: 0.20;
+}
+.heroShape4 {
+  background: linear-gradient(135deg, #dc5343 0%, #c0392b 100%);
+  clip-path: polygon(54% 100%, 100% 34%, 100% 100%, 84% 100%);
+  transition-delay: 0.46s;
+  --parallax-factor: -0.14;
+}
+
+/* Hero entrance slide down, then scroll parallax */
+.heroShape.in {
+  transform: translateY(calc(var(--scroll-y-raw) * var(--parallax-factor) * 1px));
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ── SECTION 2: ABOUT LEVEL SHAPES (100vh to 200vh) ── */
+/* Beautiful, semi-transparent origami panels with delicate borders that connect the flow */
+.aboutShape {
+  top: 95vh;
+  left: 0;
+  width: 64%;
+  height: 115vh;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  filter: drop-shadow(-8px 10px 20px rgba(6, 9, 35, 0.35));
+}
+
+.aboutShape1 {
+  background: linear-gradient(135deg, rgba(192, 57, 43, 0.16) 0%, rgba(192, 57, 43, 0.03) 100%);
+  border-left: 2px solid rgba(192, 57, 43, 0.35);
+  clip-path: polygon(50% 0%, 100% 0%, 100% 100%, 0% 100%);
+  --parallax-factor: 0.08;
+  transform: translateY(calc((var(--scroll-y-raw) - 750) * var(--parallax-factor) * 1px));
+}
+.aboutShape2 {
+  background: linear-gradient(135deg, rgba(201, 123, 42, 0.14) 0%, rgba(201, 123, 42, 0.02) 100%);
+  border-left: 2px solid rgba(201, 123, 42, 0.30);
+  clip-path: polygon(0% 0%, 55% 0%, 100% 100%, 0% 100%);
+  --parallax-factor: -0.05;
+  transform: translateY(calc((var(--scroll-y-raw) - 750) * var(--parallax-factor) * 1px));
+}
+.aboutShape3 {
+  background: linear-gradient(135deg, rgba(26, 138, 142, 0.15) 0%, rgba(26, 138, 142, 0.03) 100%);
+  border-left: 2px solid rgba(26, 138, 142, 0.35);
+  clip-path: polygon(0% 0%, 30% 0%, 70% 100%, 0% 100%);
+  --parallax-factor: 0.14;
+  transform: translateY(calc((var(--scroll-y-raw) - 750) * var(--parallax-factor) * 1px));
+}
+.aboutShape4 {
+  background: linear-gradient(135deg, rgba(232, 213, 176, 0.08) 0%, rgba(232, 213, 176, 0.01) 100%);
+  border-left: 2px solid rgba(232, 213, 176, 0.22);
+  clip-path: polygon(0% 0%, 15% 0%, 40% 100%, 0% 100%);
+  --parallax-factor: -0.09;
+  transform: translateY(calc((var(--scroll-y-raw) - 750) * var(--parallax-factor) * 1px));
+}
+
+/* ── SECTION 3: PROJECTS LEVEL SHAPES (200vh to 300vh) ── */
+/* Beautiful, semi-transparent right-hand framing origami panels */
+.projectsShape {
+  top: 195vh;
+  right: 0;
+  width: 64%;
+  height: 115vh;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  filter: drop-shadow(8px 10px 20px rgba(6, 9, 35, 0.35));
+}
+
+.projectsShape1 {
+  background: linear-gradient(135deg, rgba(192, 57, 43, 0.12) 0%, rgba(192, 57, 43, 0.02) 100%);
+  border-right: 2px solid rgba(192, 57, 43, 0.28);
+  clip-path: polygon(100% 0%, 60% 0%, 10% 100%, 107% 100%);
+  --parallax-factor: 0.10;
+  transform: translateY(calc((var(--scroll-y-raw) - 1700) * var(--parallax-factor) * 1px));
+}
+.projectsShape2 {
+  background: linear-gradient(135deg, rgba(26, 138, 142, 0.15) 0%, rgba(26, 138, 142, 0.03) 100%);
+  border-right: 2px solid rgba(26, 138, 142, 0.35);
+  clip-path: polygon(40% 0%, 60% 0%, 120% 100%, 70% 100%);
+  --parallax-factor: -0.06;
+  transform: translateY(calc((var(--scroll-y-raw) - 1700) * var(--parallax-factor) * 1px));
+}
+.projectsShape3 {
+  background: linear-gradient(135deg, rgba(201, 123, 42, 0.14) 0%, rgba(201, 123, 42, 0.02) 100%);
+  border-right: 2px solid rgba(201, 123, 42, 0.30);
+  clip-path: polygon(70% 0%, 95% 0%, 140% 50%, 100% 50%);
+  --parallax-factor: 0.18;
+  transform: translateY(calc((var(--scroll-y-raw) - 1700) * var(--parallax-factor) * 1px));
+}
+.projectsShape4 {
+  background: linear-gradient(135deg, rgba(232, 213, 176, 0.08) 0%, rgba(232, 213, 176, 0.01) 100%);
+  border-right: 2px solid rgba(232, 213, 176, 0.20);
+  clip-path: polygon(70% 0%, 130% 100%, 110% 100%, 60% 0%);
+  --parallax-factor: -0.11;
+  transform: translateY(calc((var(--scroll-y-raw) - 1700) * var(--parallax-factor) * 1px));
+}
+
+/* ── SECTION 4: CONTACT LEVEL SHAPES (300vh to 400vh) ── */
+/* Beautiful, semi-transparent footer-merging origami panels */
+.contactShape {
+  top: 295vh;
+  left: 0;
+  width: 100%;
+  height: 115vh;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  filter: drop-shadow(-8px 10px 20px rgba(6, 9, 35, 0.35));
+}
+
+.contactShape1 {
+  background: linear-gradient(135deg, rgba(26, 138, 142, 0.15) 0%, rgba(26, 138, 142, 0.03) 100%);
+  border-left: 2px solid rgba(26, 138, 142, 0.35);
+  clip-path: polygon(0% 0%, 30% 0%, 8% 100%, 0% 100%);
+  --parallax-factor: 0.10;
+  transform: translateY(calc((var(--scroll-y-raw) - 2800) * var(--parallax-factor) * 1px));
+}
+.contactShape2 {
+  background: linear-gradient(135deg, rgba(19, 78, 111, 0.16) 0%, rgba(19, 78, 111, 0.03) 100%);
+  border-left: 2px solid rgba(19, 78, 111, 0.32);
+  clip-path: polygon(25% 0%, 55% 0%, 30% 100%, 5% 100%);
+  --parallax-factor: -0.06;
+  transform: translateY(calc((var(--scroll-y-raw) - 2800) * var(--parallax-factor) * 1px));
+}
+.contactShape3 {
+  background: linear-gradient(135deg, rgba(192, 57, 43, 0.12) 0%, rgba(192, 57, 43, 0.02) 100%);
+  border-left: 2px solid rgba(192, 57, 43, 0.28);
+  clip-path: polygon(80% 0%, 100% 0%, 100% 100%, 72% 100%);
+  --parallax-factor: 0.16;
+  transform: translateY(calc((var(--scroll-y-raw) - 2800) * var(--parallax-factor) * 1px));
+}
+.contactShape4 {
+  background: linear-gradient(135deg, rgba(201, 123, 42, 0.14) 0%, rgba(201, 123, 42, 0.02) 100%);
+  border-left: 2px solid rgba(201, 123, 42, 0.30);
+  clip-path: polygon(88% 0%, 100% 0%, 100% 40%, 88% 40%);
+  --parallax-factor: -0.12;
+  transform: translateY(calc((var(--scroll-y-raw) - 2800) * var(--parallax-factor) * 1px));
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .heroShape {
+    width: 80%;
+  }
+  .aboutShape, .projectsShape, .contactShape {
+    width: 80%;
+    opacity: 0.75; /* Increase opacity slightly for smaller screens to retain presence */
+  }
+  .contactShape {
+    width: 100%;
+  }
+}
+@media (max-width: 480px) {
+  .heroShape, .aboutShape, .projectsShape, .contactShape {
+    width: 90%;
+    opacity: 0.65;
+    filter: none !important;
+  }
+}
