@@ -1,24 +1,23 @@
 import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-
-/* ★ Change this to your own password */
-const ADMIN_PASSWORD = 'reshmaa2025'
+import { supabase } from '../supabase'
 
 export default function AdminLogin() {
+  const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const [shake, setShake] = useState(false)
   const navigate = useNavigate()
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
-    if (password === ADMIN_PASSWORD) {
-      sessionStorage.setItem('admin_auth', 'true')
-      navigate('/admin/dashboard')
-    } else {
-      setError('Incorrect password')
+    const { error } = await supabase.auth.signInWithPassword({ email, password })
+    if (error) {
+      setError('Incorrect email or password')
       setShake(true)
       setTimeout(() => setShake(false), 500)
+    } else {
+      navigate('/admin/dashboard')
     }
   }
 
@@ -41,9 +40,12 @@ export default function AdminLogin() {
         <p style={sub}>Reshmaa SS · Portfolio</p>
 
         <form onSubmit={handleSubmit} style={{ width: '100%' }}>
+          <input type="email" placeholder="Email" value={email}
+            onChange={e => { setEmail(e.target.value); setError('') }}
+            style={input} autoFocus />
           <input type="password" placeholder="Enter password" value={password}
             onChange={e => { setPassword(e.target.value); setError('') }}
-            style={input} autoFocus />
+            style={input} />
           {error && <p style={errStyle}>{error}</p>}
           <button type="submit" style={btn}>Enter</button>
         </form>
