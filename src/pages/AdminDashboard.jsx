@@ -17,7 +17,13 @@ export default function AdminDashboard() {
 
   /* Auth guard */
   useEffect(() => {
-    if (sessionStorage.getItem('admin_auth') !== 'true') navigate('/admin')
+    supabase.auth.getSession().then(({ data }) => {
+      if (!data.session) navigate('/admin')
+    })
+    const { data: sub } = supabase.auth.onAuthStateChange((_e, session) => {
+      if (!session) navigate('/admin')
+    })
+    return () => sub.subscription.unsubscribe()
   }, [])
 
   /* Load projects from Supabase */
@@ -35,7 +41,7 @@ export default function AdminDashboard() {
 
   const showToast = (msg) => { setToast(msg); setTimeout(() => setToast(''), 2800) }
 
-  const handleLogout = () => { sessionStorage.removeItem('admin_auth'); navigate('/admin') }
+  const handleLogout = async () => { await supabase.auth.signOut(); navigate('/admin') }
 
   /* ── SAVE (add or update) ── */
   const handleSave = async () => {
